@@ -47,58 +47,84 @@ public class App {
                 // 2. Print a welcome message
                 System.out.println("Welcome to AustinApartments !");
                 boolean running = true;
-                
-                while(running){
-                // Display the four menu options
-                System.out.println("1. Browse Apartment Directory.");
-                System.out.println("2. Enter Directory Code");
-                System.out.println("3. Call front desk");
-                System.out.println("4. Exit");
-                // Ask the visitor to select an option
-                System.out.println("Select an option: ");
 
-                // Store their input in a String called choice
-                String choice = scnr.nextLine();
-                // Create a switch statement
-                switch (choice) {
-                        // Case 1: Print "Apartment directory selected."
-                        case "1":
-                                System.out.println("\nAvailable Apartments:");
-                                for (String apt : residents.keySet()) {
-                                        System.out.println("Apartment " + apt);
-                                }
-                                System.out.println("Enter an Apt Number");
-                                String aptSearch = scnr.nextLine();
-                                if (residents.containsKey(aptSearch)) {
-                                        System.out.println("Calling apartment " + aptSearch + "...");
-                                } else {
-                                        System.out.println("Apartment not found.");
-                                }
-                                break;
-                        // Case 2: Print "Directory code selected."
-                        case "2":
-                                System.out.println("Enter directory code: ");
-                                String codeSearch = scnr.nextLine();
-                                if (directoryCodes.containsKey(codeSearch)) {
-                                        Resident pick = directoryCodes.get(codeSearch);
-                                        System.out.println("Calling Apt: " + pick.getAptNumber());
-                                } else {
-                                        System.out.println("Directory code not found");
-                                }
-                                break;
-                        case "3":
-                                System.out.println("Calling front desk...");
-                                break;
-                        // Case 4: Print "Thank you for visiting."
-                        case "4":
-                                System.out.println("Thank you for visiting.");
-                                running = false;
-                                break;
-                        // Default: Print "Invalid option."
-                        default:
-                                System.out.println("Invalid option");
+                while (running) {
+                        // Display the four menu options
+                        System.out.println("1. Browse Apartment Directory.");
+                        System.out.println("2. Enter Directory Code");
+                        System.out.println("3. Call front desk");
+                        System.out.println("4. Exit");
+                        System.out.println("5. Administration (demo)");
+                        // Ask the visitor to select an option
+                        System.out.println("Select an option: ");
+
+                        // Store their input in a String called choice
+                        String choice = scnr.nextLine();
+                        // Create a switch statement
+                        switch (choice) {
+                                // Case 1: Print "Apartment directory selected."
+                                case "1":
+                                        System.out.println("\nAvailable Apartments:");
+                                        for (String apt : residents.keySet()) {
+                                                System.out.println("Apartment " + apt);
+                                        }
+                                        System.out.println("Enter an Apt Number");
+                                        String aptSearch = scnr.nextLine();
+                                        if (residents.containsKey(aptSearch)) {
+                                                System.out.println("Calling apartment " + aptSearch + "...");
+                                        } else {
+                                                System.out.println("Apartment not found.");
+                                        }
+                                        break;
+                                // Case 2: Print "Directory code selected."
+                                case "2":
+                                        System.out.println("Enter directory code: ");
+                                        String codeSearch = scnr.nextLine();
+                                        if (directoryCodes.containsKey(codeSearch)) {
+                                                Resident pick = directoryCodes.get(codeSearch);
+                                                System.out.println("Calling Apt: " + pick.getAptNumber());
+                                        } else {
+                                                System.out.println("Directory code not found");
+                                        }
+                                        break;
+                                case "3":
+                                        System.out.println("Calling front desk...");
+                                        break;
+                                // Case 4: Print "Thank you for visiting."
+                                case "4":
+                                        System.out.println("Thank you for visiting.");
+                                        running = false;
+                                        break;
+                                case "5":
+                                        System.out.println("1. Register.");
+                                        System.out.println("2. Remove Resident");
+                                        System.out.println("3. View All Residents");
+                                        System.out.println("4. Return to Main Menu");
+                                        System.out.println("Admin Request: ");
+
+                                        String adminChoice = scnr.nextLine();
+                                        switch (adminChoice) {
+                                                case "1":
+                                                        System.out.println("Register resident selected.");
+                                                        break;
+                                                case "2":
+                                                        System.out.println("Remove resident selected.");
+                                                        break;
+                                                case "3":
+                                                        System.out.println("View residents selected.");
+                                                        break;
+                                                case "4":
+                                                        System.out.println("Returning to main menu.");
+                                                        break;
+                                                default:
+                                                        System.out.println("Invalid option");
+                                                        break;
+                                        }
+                                        // Default: Print "Invalid option."
+                                default:
+                                        System.out.println("Invalid option");
+                        }
                 }
-        }
                 // Close Scanner
                 // 8. Close the Scanner
                 scnr.close();
