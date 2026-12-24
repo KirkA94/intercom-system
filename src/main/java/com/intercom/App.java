@@ -46,7 +46,9 @@ public class App {
 
                 // 2. Print a welcome message
                 System.out.println("Welcome to AustinApartments !");
-
+                boolean running = true;
+                
+                while(running){
                 // Display the four menu options
                 System.out.println("1. Browse Apartment Directory.");
                 System.out.println("2. Enter Directory Code");
@@ -90,11 +92,13 @@ public class App {
                         // Case 4: Print "Thank you for visiting."
                         case "4":
                                 System.out.println("Thank you for visiting.");
+                                running = false;
                                 break;
                         // Default: Print "Invalid option."
                         default:
                                 System.out.println("Invalid option");
                 }
+        }
                 // Close Scanner
                 // 8. Close the Scanner
                 scnr.close();
